@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamzIPtv | Premium Streaming Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #0f172a; color: white; scroll-behavior: smooth; }
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-glow:hover {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover { box-shadow: 0 0 15px rgba(59, 130, 246, 0.7); }
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/1851123" class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-2xl hover:bg-green-600 transition-all z-50 btn-glow">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="flex justify-between items-center p-6 max-w-7xl mx-auto">
+        <div class="text-2xl font-bold tracking-tighter">STREAMZ<span class="text-blue-500">IPtv</span></div>
+        <div class="hidden md:flex space-x-8 font-medium text-gray-300">
+            <a href="#" class="hover:text-blue-400 transition">Home</a>
+            <a href="#pricing" class="hover:text-blue-400 transition">Pricing</a>
+            <a href="#" class="hover:text-blue-400 transition">Installation</a>
+            <a href="#" class="hover:text-blue-400 transition">Support</a>
+        </div>
+        <a href="#pricing" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-full font-bold transition btn-glow">Get Started</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="text-center py-24 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-6xl md:text-8xl font-extrabold mb-6 leading-tight">
+                Experience TV <br><span class="gradient-text">Without Limits</span>
+            </h1>
+            <p class="text-gray-400 text-xl mb-12 max-w-2xl mx-auto">
+                Access 20,000+ Premium Channels, VOD, and PPV events in 4K/HD quality. <br>Support: <strong class="text-white">+1851123</strong>
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="#pricing" class="bg-blue-600 hover:bg-blue-700 px-10 py-4 rounded-xl font-bold text-lg transition btn-glow">View Plans</a>
+                <a href="#" class="bg-slate-800 hover:bg-slate-700 px-10 py-4 rounded-xl font-bold text-lg transition border border-slate-600">Free Trial</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">Choose Your Plan</h2>
+            <p class="text-gray-400">Premium access to all global content with StreamzIPtv.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 card-glow text-center">
+                <h3 class="text-2xl font-bold mb-2">1 Month</h3>
+                <div class="text-5xl font-black mb-8">$15<span class="text-lg text-gray-500 font-normal">/mo</span></div>
+                <button onclick="buyPlan('1 Month', '15')" class="w-full py-4 rounded-xl bg-blue-600 font-bold hover:bg-blue-700 transition btn-glow">Buy Now</button>
+            </div>
+            <div class="bg-slate-800 p-8 rounded-3xl border-2 border-blue-500 card-glow text-center relative transform scale-105">
+                <span class="absolute -top-4 left-1/2 -translate-x-1/2 bg-blue-500 text-white text-xs font-bold px-4 py-1 rounded-full uppercase">Most Popular</span>
+                <h3 class="text-2xl font-bold mb-2">6 Months</h3>
+                <div class="text-5xl font-black mb-8">$50<span class="text-lg text-gray-500 font-normal">/6mo</span></div>
+                <button onclick="buyPlan('6 Months', '50')" class="w-full py-4 rounded-xl bg-blue-600 font-bold hover:bg-blue-700 transition btn-glow">Buy Now</button>
+            </div>
+            <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 card-glow text-center">
+                <h3 class="text-2xl font-bold mb-2">12 Months</h3>
+                <div class="text-5xl font-black mb-8">$80<span class="text-lg text-gray-500 font-normal">/yr</span></div>
+                <button onclick="buyPlan('12 Months', '80')" class="w-full py-4 rounded-xl bg-blue-600 font-bold hover:bg-blue-700 transition btn-glow">Buy Now</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center text-gray-500 border-t border-slate-800 mt-20">
+        <p>&copy; 2024 StreamzIPtv. All rights reserved. Support: +1851123</p>
+    </footer>
+
+    <script>
+        async function buyPlan(planName, price) {
+            localStorage.setItem('selectedPlan', planName);
+            localStorage.setItem('selectedPrice', price);
+            window.location.href = "checkout.html";
+        }
+    </script>
+</body>
+</html>

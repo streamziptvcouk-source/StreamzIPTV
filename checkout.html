@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review & Checkout | StreamzIPtv</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-sans">
+    <nav class="bg-[#004085] text-white p-4 shadow-lg">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-2xl font-bold">STREAMZ<span class="text-blue-300">IPtv</span></div>
+            <div class="text-sm">Support: +1851123</div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-10">
+        <h1 class="text-3xl font-semibold text-gray-800 mb-8">Review & Checkout</h1>
+        <div class="flex flex-col lg:flex-row gap-8">
+            <aside class="w-full lg:w-1/4 space-y-4">
+                <div class="bg-white border border-gray-200 rounded shadow-sm">
+                    <div class="p-3 bg-gray-50 border-b border-gray-200 font-bold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-cart-shopping"></i> Categories
+                    </div>
+                    <div class="p-3">
+                        <a href="#" class="block py-2 text-sm text-blue-600 hover:underline">Premium Streaming Guides</a>
+                    </div>
+                </div>
+                <div class="bg-white border border-gray-200 rounded shadow-sm">
+                    <div class="p-3 bg-gray-50 border-b border-gray-200 font-bold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> Actions
+                    </div>
+                    <div class="p-3">
+                        <a href="#" class="flex justify-between items-center bg-gray-600 text-white p-2 rounded text-sm font-medium">
+                            View Cart <i class="fa-solid fa-cart-shopping"></i>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="w-full lg:w-2/3 space-y-6">
+                <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-[#004085] text-white text-sm">
+                            <tr>
+                                <th class="p-4 font-medium">Product/Options</th>
+                                <th class="p-4 font-medium">Price/Cycle</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100">
+                                <td class="p-4">
+                                    <div class="font-bold text-gray-800" id="display-plan">Loading...</div>
+                                    <div class="text-xs text-gray-500">StreamzIPtv Premium Subscription</div>
+                                </td>
+                                <td class="p-4 font-semibold text-gray-800" id="display-price">$0.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="bg-white p-6 rounded shadow-sm border border-gray-200">
+                    <label class="block text-sm font-bold text-gray-700 mb-2">Your Email Address</label>
+                    <input type="email" id="customer-email" placeholder="email@example.com" class="w-full p-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <div class="w-full lg:w-1/4">
+                <div class="bg-white border border-gray-200 rounded-lg shadow-md overflow-hidden">
+                    <div class="bg-gray-600 text-white p-3 text-center font-bold">Order Summary</div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <span>Subtotal</span>
+                            <span id="summary-price">$0.00 USD</span>
+                        </div>
+                        <div class="text-center border-t pt-4">
+                            <div class="text-3xl font-black text-gray-900 mb-6" id="total-price">$0.00 USD</div>
+                            <button onclick="initiatePayment()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-lg transition flex items-center justify-center gap-2">
+                                Checkout <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="py-10 text-center text-gray-400 text-xs border-t border-gray-200 mt-20">
+        <p>&copy; 2024 StreamzIPtv. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const plan = localStorage.getItem('selectedPlan') || '1 Month';
+            const price = localStorage.getItem('selectedPrice') || '15';
+            document.getElementById('display-plan').innerText = plan;
+            document.getElementById('display-price').innerText = `$${price}`;
+            document.getElementById('summary-price').innerText = `$${price} USD`;
+            document.getElementById('total-price').innerText = `$${price} USD`;
+        });
+
+        async function initiatePayment() {
+            const email = document.getElementById('customer-email').value;
+            const plan = document.getElementById('display-plan').innerText;
+            const amount = document.getElementById('display-price').innerText.replace('$', '').trim();
+
+            if (!email) { alert("Please enter your email address!"); return; }
+
+            try {
+                const response = await fetch('http://127.0.0.1:5000/paystack-initialize', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, plan, amount })
+                });
+                const data = await response.json();
+                if (data.success) { window.location.href = data.authorization_url; } 
+                else { alert("Error: " + data.message); }
+            } catch (e) { alert("Server Connection Error!"); }
+        }
+    </script>
+</body>
+</html>
